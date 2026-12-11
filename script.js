@@ -1,13 +1,1 @@
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.textContent = isOpen ? "✕" : "☰";
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.textContent = "☰";
-}));
-document.getElementById("year").textContent = new Date().getFullYear();
+const menuButton=document.getElementById("menuButton");const nav=document.getElementById("nav");menuButton.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));document.getElementById("theme").addEventListener("click",()=>document.body.classList.toggle("dark"));document.getElementById("lang").addEventListener("click",()=>alert("النسخة الإنجليزية قيد الإعداد."));document.getElementById("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
